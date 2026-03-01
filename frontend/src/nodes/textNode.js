@@ -6,7 +6,6 @@ export const TextNode = ({ id, data }) => {
   const [text, setText] = useState(data?.text || '{{input}}');
   const textareaRef = useRef(null);
 
-  // Auto-resize height
   useEffect(() => {
     if (textareaRef.current) {
       textareaRef.current.style.height = 'auto';
@@ -14,7 +13,6 @@ export const TextNode = ({ id, data }) => {
     }
   }, [text]);
 
-  // Extract variables from {{ variable }} pattern
   const getVariables = () => {
     const regex = /\{\{\s*([a-zA-Z_$][a-zA-Z0-9_$]*)\s*\}\}/g;
     const found = [];
@@ -28,9 +26,7 @@ export const TextNode = ({ id, data }) => {
   };
 
   const variables = getVariables();
-
-  // Dynamic width based on text length
-  const nodeWidth = Math.max(200, Math.min(400, text.length * 8));
+  const nodeWidth = Math.max(200, Math.min(400, text.length * 3));
 
   const handles = [
     { id: `${id}-output`, type: 'source', position: Position.Right },

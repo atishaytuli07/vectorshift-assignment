@@ -27,7 +27,6 @@ export const useStore = create((set, get) => ({
       edges: JSON.parse(JSON.stringify(edges)) 
     });
     
-    // Keep only last 20 states
     if (newHistory.length > 20) {
       newHistory.shift();
       set({ history: newHistory, currentIndex: newHistory.length - 1 });
