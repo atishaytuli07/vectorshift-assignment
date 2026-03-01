@@ -1,47 +1,33 @@
-// outputNode.js
-
 import { useState } from 'react';
-import { Handle, Position } from 'reactflow';
+import { Position } from 'reactflow';
+import { ParentNode } from './ParentNode';
+import { CustomSelect } from '../components/CustomSelect';
 
 export const OutputNode = ({ id, data }) => {
-  const [currName, setCurrName] = useState(data?.outputName || id.replace('customOutput-', 'output_'));
-  const [outputType, setOutputType] = useState(data.outputType || 'Text');
+  const [name, setName] = useState(data?.outputName || id.replace('customOutput-', 'output_'));
+  const [type, setType] = useState(data?.outputType || 'Text');
 
-  const handleNameChange = (e) => {
-    setCurrName(e.target.value);
-  };
-
-  const handleTypeChange = (e) => {
-    setOutputType(e.target.value);
-  };
+  const handles = [{ id: `${id}-value`, type: 'target', position: Position.Left }];
 
   return (
-    <div style={{width: 200, height: 80, border: '1px solid black'}}>
-      <Handle
-        type="target"
-        position={Position.Left}
-        id={`${id}-value`}
-      />
-      <div>
-        <span>Output</span>
-      </div>
-      <div>
-        <label>
-          Name:
-          <input 
-            type="text" 
-            value={currName} 
-            onChange={handleNameChange} 
-          />
-        </label>
-        <label>
-          Type:
-          <select value={outputType} onChange={handleTypeChange}>
-            <option value="Text">Text</option>
-            <option value="File">Image</option>
-          </select>
-        </label>
-      </div>
-    </div>
+    <ParentNode title="Output" handles={handles}>
+      <label className="block">
+        <span className="text-xs font-medium text-gray-700 dark:text-gray-300 mb-1.5 block">Name</span>
+        <input 
+          type="text" 
+          value={name} 
+          onChange={(e) => setName(e.target.value)}
+          className="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:outline-none focus:border-vs-purple dark:focus:border-purple-400 focus:ring-2 focus:ring-vs-purple focus:ring-opacity-20 transition-colors"
+        />
+      </label>
+      <label className="block">
+        <span className="text-xs font-medium text-gray-700 dark:text-gray-300 mb-1.5 block">Type</span>
+        <CustomSelect
+          value={type}
+          onChange={setType}
+          options={['Text', 'Image']}
+        />
+      </label>
+    </ParentNode>
   );
-}
+};

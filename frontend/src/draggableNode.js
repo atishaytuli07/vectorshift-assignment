@@ -1,33 +1,16 @@
-// draggableNode.js
-
 export const DraggableNode = ({ type, label }) => {
-    const onDragStart = (event, nodeType) => {
-      const appData = { nodeType }
-      event.target.style.cursor = 'grabbing';
-      event.dataTransfer.setData('application/reactflow', JSON.stringify(appData));
-      event.dataTransfer.effectAllowed = 'move';
-    };
-  
-    return (
-      <div
-        className={type}
-        onDragStart={(event) => onDragStart(event, type)}
-        onDragEnd={(event) => (event.target.style.cursor = 'grab')}
-        style={{ 
-          cursor: 'grab', 
-          minWidth: '80px', 
-          height: '60px',
-          display: 'flex', 
-          alignItems: 'center', 
-          borderRadius: '8px',
-          backgroundColor: '#1C2536',
-          justifyContent: 'center', 
-          flexDirection: 'column'
-        }} 
-        draggable
-      >
-          <span style={{ color: '#fff' }}>{label}</span>
-      </div>
-    );
+  const onDragStart = (event) => {
+    event.dataTransfer.setData('application/reactflow', JSON.stringify({ nodeType: type }));
+    event.dataTransfer.effectAllowed = 'move';
   };
-  
+
+  return (
+    <div
+      className="px-2.5 py-1 bg-white dark:bg-gray-700 border border-vs-purple dark:border-purple-400 rounded-md cursor-grab hover:border-dashed hover:bg-vs-purple dark:hover:bg-purple-500 transition-all text-sm font-medium text-gray-900 dark:text-gray-100 active:cursor-grabbing"
+      draggable
+      onDragStart={onDragStart}
+    >
+      {label}
+    </div>
+  );
+};
